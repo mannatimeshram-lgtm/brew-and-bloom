@@ -1,0 +1,60 @@
+.login-page{
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    background-image: url(https://i.pinimg.com/736x/f2/5f/02/f25f02b9196314ec96558899771da9f4.jpg);
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    width: 100%;
+ } 
+
+.login{
+    margin: 0 30px;
+    justify-content: space-evenly;
+    align-items: center;
+    display: flex;
+    width: 600px;
+    border-radius: 30px;
+    padding: 50px;
+    border: 2px solid black ;
+    background-color: #d8c2a5;
+    
+}
+
+.block{
+    width: 250px;
+    display: inline-block;
+}
+
+.login .block input {
+    padding: 5px;
+    width: 200px;
+    height: 25px;
+    border: 2px solid black;
+    border-radius: 10px;
+    margin: 10px;
+}
+
+.login .extra a{
+    /* text-decoration: none; */
+    color: #30231d;
+}
+
+#blockTwo{
+    height: 250px;
+    border-radius: 250px;
+    background-image: url(https://i.pinimg.com/736x/39/3b/b1/393bb1bb15940aea508dd07c5da23917.jpg);
+    background-size: cover;
+}
+
+.login button{
+    height: 30px;
+    width: 230px;
+    border-radius: 35px;
+    border:2px solid black  ;
+}
+

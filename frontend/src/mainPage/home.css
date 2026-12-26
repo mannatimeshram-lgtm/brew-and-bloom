@@ -1,0 +1,40 @@
+
+.home{
+    box-shadow: 5px 5px 10px #30231d;
+    border-radius: 30px;
+    background-color:#79563e;
+    display: flex;
+    justify-self: center;
+    margin: 50px;
+    border: 2px solid black;
+    height: 600px;
+    width: 750px;
+    color: blanchedalmond;
+    flex-wrap: wrap;
+}
+
+.photo{
+    margin:20px 10px ;
+   justify-self: center; 
+}
+.photo img{
+    border-radius: 30px; 
+}
+
+.box{
+    display: flex;
+    justify-self: center;
+}
+.box .para1{
+    margin: 20px 10px;
+}
+
+.containt button{
+    color: blanchedalmond;
+    border: 2px solid blanchedalmond;
+}
+
+.containt button a{
+    text-decoration: none;
+    color: blanchedalmond;
+}

@@ -1,0 +1,38 @@
+
+.aboutPAge{
+    border: 1px solid #30231d;
+    padding: 30px;
+    border-radius: 30px;
+    background-color:#30231d ;
+    box-shadow: 5px 5px 10px #79563e;
+}
+
+.heroSec{
+    display: flex;
+    justify-content:space-evenly;
+}
+
+.heroSec .imge{
+    background-image: url(https://i.pinimg.com/736x/7a/b1/87/7ab1878fc835679370d82088d0e5f732.jpg);
+    height: 500px;
+    width: 800px;
+    background-size: cover;
+    border-radius: 30px;
+    margin-right: 20px;
+}
+
+.para{
+    padding: 20px;
+    border-radius: 20px;
+    background-color: antiquewhite;
+}
+
+.para h2{
+    color: #30231d;
+}
+
+.para p{
+    font-size: x-large;
+    line-height: 30px;
+    color: #30231d;
+}

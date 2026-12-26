@@ -1,0 +1,23 @@
+
+.menuCard{
+    display: flex;
+    margin: 20px;
+    justify-content: space-around;
+}
+
+.coffee {
+    border-radius: 20px;
+    text-align: center;
+    color: #ffffff;
+    background-color: #79563e;
+    padding: 2px;
+}
+
+.menuCard Button{
+    align-self: right;
+    width: 120px;
+    border-radius: 30px;
+    border: 1px solid #af7d5b ;
+     color: #f5efe5;
+     background-color: #79563e;
+}

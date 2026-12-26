@@ -1,0 +1,24 @@
+// for registration of customer: 
+// 1. React sends customer details to Express.
+// 2. Express receives them through our /register route.
+// 3. We check whether the email already exists.
+// 4. bcryptjs hashes the password.
+// 5. Mongoose saves the customer in MongoDB.
+
+// to match password from login page :
+// const isMatch = await bcrypt.comapre(password , customer.password)
+
+// e.preventDefault() : stops the page from reloading 
+
+// await is used when something takes time . eg:
+//  database-> findOne(), create ; network -> fetch(), response.json() ; slow work like bcrypt 
+// means ===> pause this function until result is ready 
+
+// handleSubmit == skeleton is similar => preventDefault(), check , fetch , read reply and react 
+
+//  useNavigate() =>to send from login to home
+
+// after using their route , in server.js
+// const customerLoginRoute = require("./routes/customersLogin");
+//  app.use("/api/customers", customerLoginRoute);
+// to access the property of changes 

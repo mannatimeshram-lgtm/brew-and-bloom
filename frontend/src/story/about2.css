@@ -1,0 +1,124 @@
+.col{
+    border: 1px solid #30231d;
+    padding: 30px;
+    border-radius: 30px;
+    background-color:#30231d ;
+    box-shadow: 5px 5px 10px #79563e;
+    margin-top: 30px;
+}
+
+.col h2{
+    text-align: center;
+    color: #d8c2a5;
+}
+
+.special{
+    display: flex ;
+    justify-content: center;
+}
+
+.special .box{
+    text-align: center;
+    padding: 20px;
+    height: 200px;
+    width: 300px;
+    background-color: #d8c2a5;
+    border-radius: 30px;
+}
+
+.special .box img{
+    border-radius: 30px;
+}
+
+.special .box div{
+    padding-top: 15px;
+    padding-left: 10px;
+}
+
+.special .box:hover{
+    transform: scale(1.02);
+    transition: ease();
+    /* box-shadow: 5px 5px 10px #79563e; */
+}
+
+.experience{
+   display: grid ;
+    grid-template-columns: repeat(4, 1fr); 
+  gap: 12px; ;
+}
+
+.experience .img{
+    height: 300px;
+    border-radius: 30px;
+    width: 280px;
+    margin: 30px 20px;  
+}
+
+.experience .img:hover{
+    transform: scale(1.01);
+    /* box-shadow: 5px 5px 10px #79563e; */
+}
+
+.experience #img1{
+    background-image:url(https://i.pinimg.com/736x/70/e2/4d/70e24d7713367a5e5ca1f908ef72d617.jpg) ;
+    background-size: cover;
+}
+
+.experience #img2{
+    background-image:url(https://i.pinimg.com/736x/9c/2a/27/9c2a27baa3d719e120def5e7fab7a148.jpg) ;
+    background-size: cover;
+}
+
+.experience #img3{
+    background-image:url(https://i.pinimg.com/736x/14/1b/89/141b890d636d298f3b42e9572e72f93c.jpg) ;
+    background-size: cover;
+}
+
+.experience #img4{
+    background-image:url(https://i.pinimg.com/1200x/13/0a/b1/130ab15e081cadcad5d3af18a2efcc1c.jpg) ;
+    background-size: cover;
+}
+
+.visit{
+    text-align: center;
+    color:#d8c2a5 ;
+}
+
+.visit .Menu {
+    border-radius: 20px;
+    border: 2px solid #79563e;
+    height: 30px;
+    width: 150px;
+    background-color:#d8c2a5;
+    color: #30231d;
+    display: inline-block;
+    margin: 10px 30px;
+}
+
+.visit .Menu a{
+    text-decoration: none;
+    color: #30231d;
+}
+
+.visit .Menu:hover{
+    transform: scale(1.08);
+}
+
+.visit .contact {
+    border-radius: 20px;
+     display: inline-block;
+    border: 2px solid #79563e;
+    height: 30px;
+    width: 150px;
+    background-color:#d8c2a5;
+    color: #30231d;
+}
+
+.visit .contact:hover{
+    transform: scale(1.08);
+}
+
+.visit .contact a{
+    text-decoration: none;
+    color: #30231d;
+}

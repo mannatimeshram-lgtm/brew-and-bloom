@@ -1,0 +1,31 @@
+.emptyCart{
+    background-color: #79563e;
+    height: 700px;
+    text-align: center;
+    margin: 30px 0;
+    padding: 30px ;
+    color: antiquewhite;
+    padding-top: 80px;
+}
+
+.emptyCart .cartImg{
+    display: inline-block;
+    height: 300px;
+    width: 300px;
+    background-image: url(https://i.pinimg.com/736x/d4/b1/14/d4b114f37335b7cedf40ffde7e2b0501.jpg);
+    background-size: cover;
+    border-radius: 50%;
+}
+
+.emptyCart button{
+    height: 50px;
+    width: 180px;
+     color: antiquewhite;
+    background-color: #c28e6c;
+    border-radius: 30px;
+    border: 1px solid #30231d;
+}
+
+.emptyCart button:hover{
+    transform: scale(1.01);
+}

@@ -1,0 +1,34 @@
+
+.navbar{
+    margin-bottom: 20px ;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 65px;
+    width: 100%;
+    /* border: 2px solid black; */
+    box-shadow: 5px 5px 10px #30231d ;
+    background-color: #30231d;
+    position: sticky-top;
+}
+
+
+#logo{
+    height: 50px;
+    width: 50px;
+    border-radius: 20px;
+}
+
+#orderCart{
+
+    height: 25px;
+    width: 80px;
+    border: 1px solid #30231d;
+    border-radius: 30px;
+    background-color: #d8c2a5;
+}
+
+.navbar a{
+    color: #a5a184;
+    text-decoration: none;
+}
