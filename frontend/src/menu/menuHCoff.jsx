@@ -6,10 +6,26 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import './menuItem.css';
 import { useState } from 'react';
+import { useEffect } from 'react';
 
 export default function MenuHCoff(){ 
-   const [cart , setCart] = useState([]);
- 
+ const [items , setItems ] = useState([]);
+
+    useEffect( () =>{
+      const loadMenu = async () =>{
+        try{
+          const response = await fetch("http://localhost:8080/api/menu" );
+          const data = await response.json();
+          const hotItems = data.filter((item) => item.category === "hot");
+          setItems(hotItems);
+
+        } catch (err){
+          console.log(err);
+          alert("Can not load the menu!.")
+        }
+      }
+      loadMenu();
+    } , [])
 
     return(
         <>
@@ -17,79 +33,28 @@ export default function MenuHCoff(){
         <div className="menuCard">
 
 {/* 1st card */}
-        <Card sx={{ maxWidth: 345 }}>
+       {items.map(( item) => ( 
+        <Card key={item._id} sx={{ maxWidth: 345 }}>
       <CardMedia
         component="img"
-        alt="espresso"
+        alt={item.name}
         height="140"
-        image="https://i.pinimg.com/736x/bb/c8/51/bbc8517fef50d8e65a920505a6c63f61.jpg"
+        image={item.image}
       />
       <CardContent>
         <Typography gutterBottom variant="h5" component="div">
-          Espresso
+          {item.name}
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          Rich, bold shot of pure  Italian espresso. Perfectly extracted for maximum flavor and aroma.
+          {item.description}
         </Typography>
       </CardContent>
       <CardActions>
-        <big><b>&#x20B9;149</b></big>
-        <Button onClick={ () => setCart ([...cart ,{ 
-           id : 1,
-           name:"espresso" , 
-           value : 149,
-           quanty :1,
-        }])} size="small"><b>Add to Cart</b></Button>
+        <big><b>&#x20B9;{item.price}</b></big>
+        <Button size="small"><b>Add to Cart</b></Button>
       </CardActions>
    </Card>
-
-
-{/* 2nd card */}
-    <Card sx={{ maxWidth: 345 }}>
-      <CardMedia
-        component="img"
-        alt="latte"
-        height="140"
-        image="https://i.pinimg.com/1200x/66/c8/04/66c804d9832252641327c495da6c7a21.jpg"
-      />
-      <CardContent>
-        <Typography gutterBottom variant="h5" component="div">
-          Latte
-        </Typography>
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          Smooth and creamy latte with perfectly steamed milk. Mild yet flavorful coffee experience.
-        </Typography>
-      </CardContent>
-      <CardActions>
-        <big><b>&#x20B9;159</b></big>
-        <Button size="small"><b>Add to Cart</b></Button>
-      </CardActions>
-    </Card>
-
-
-    {/* 3rd card */}
-    <Card sx={{ maxWidth: 345 }}>
-      <CardMedia
-        component="img"
-        alt="Cappuccino"
-        height="140"
-        image="https://i.pinimg.com/1200x/ca/9d/69/ca9d690554cce39ce639524e7ab7818d.jpg"
-      />
-      <CardContent>
-        <Typography gutterBottom variant="h5" component="div">
-          Cappuccino
-        </Typography>
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          Classic Italian Cappuccino with velvety steamed milk and a perfect layer of microfoam.
-        </Typography>
-      </CardContent>
-      <CardActions>
-        <big><b>&#x20B9;149</b></big>
-        <Button size="small"><b>Add to Cart</b></Button>
-      </CardActions>
-    </Card>
-
-
+))}
 
         </div>
         </>

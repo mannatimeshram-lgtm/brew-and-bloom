@@ -5,6 +5,7 @@ const Customer =  require("./models/customer");
 const cors = require("cors");
 const customerRoutes = require("./routes/customerRegister");
 const customerLoginRoute = require("./routes/customersLogin");
+const MenuItems = require("./routes/menu");
 const connectDB = require("./init/db");
 
 const app = express();
@@ -12,6 +13,7 @@ app.use(cors());
 app.use(express.json());
 app.use("/api/customers", customerRoutes);
 app.use("/api/customers", customerLoginRoute);
+app.use("/api/menu", MenuItems);
 
 
 app.get("/" , (req, res)=>{

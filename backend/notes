@@ -22,3 +22,155 @@
 // const customerLoginRoute = require("./routes/customersLogin");
 //  app.use("/api/customers", customerLoginRoute);
 // to access the property of changes 
+
+
+// push every features of project on gitHub by making a file in main project and write 
+// 1. node_modules 2. .env
+// run this on terminal with cafe project one by one 1.git init 2. git add .  3. git status 
+// 3 one will show all files excluding node modules and env
+
+// flow of menu -> 
+// seedMenu.js -> mongo -> menu.js ->> react cards 
+// models/menuItems == form : ehat details every item has 
+// init/seedMenu.js  == stocking the shelf : puts items into mongo db 
+// routes/menu == waiter : fetch items when react asks 
+
+// Routes Data :
+// recieve -> check -> work -> save -> reply
+
+// routes/menu.js =>
+// is react asking or giving -> asking , so *router.get*
+// do i need anything from react -> no, no *req.body*
+// what do i need from database -> everything .. MenuItem.find();
+
+// init/seedMenu =>
+// what i ma putting => a list of items  [{} , {}]
+// this runs without server.js , so who connects ? => mongoose.connect
+// what if items are twice => thus deletemany and insert many after that 
+// when done =>disconnect , so script can end 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 
+// 

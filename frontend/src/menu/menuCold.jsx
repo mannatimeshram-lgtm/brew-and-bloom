@@ -5,80 +5,57 @@ import CardMedia from '@mui/material/CardMedia';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import './menuItem.css';
+import { useState } from 'react';
+import { useEffect } from 'react';
 
 export default function MenuCold(){
+    const [items , setItems ] = useState([]);
+
+    useEffect( () =>{
+      const loadMenu = async () =>{
+        try{
+          const response = await fetch("http://localhost:8080/api/menu" );
+          const data = await response.json();
+          const coldItems = data.filter((item) => item.category === "cold");
+          setItems(coldItems);
+
+        } catch (err){
+          console.log(err);
+          alert("Can not load the menu!.")
+        }
+      } 
+      loadMenu();
+    } , [])
+
     return(
         <>
         <div className="coffee"><h3>Cold Beverages</h3></div>
         <div className="menuCard">
 
 {/* 1st card */}
-        <Card sx={{ maxWidth: 345 }}>
+{items.map(( item) => ( 
+        <Card key={item._id} sx={{ maxWidth: 345 }}>
       <CardMedia
         component="img"
-        alt="Classic Cold Coffee"
+        alt={item.name}
         height="140"
-        image="https://i.pinimg.com/1200x/ec/45/ec/ec45ec13e454cb58074d682cb3e191ba.jpg"
+        image={item.image}
       />
       <CardContent>
         <Typography gutterBottom variant="h5" component="div">
-          Classic Cold Coffee 
+          {item.name}
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          Chilled coffee blended with creamy milk and ice for a refreshing cafe favourite.
+          {item.description}
         </Typography>
       </CardContent>
       <CardActions>
-        <big><b>&#x20B9;149</b></big>
+        <big><b>&#x20B9;{item.price}</b></big>
         <Button size="small"><b>Add to Cart</b></Button>
       </CardActions>
    </Card>
+))}
 
-
-{/* 2nd card */}
-    <Card sx={{ maxWidth: 345 }}>
-      <CardMedia
-        component="img"
-        alt="Iced Caramel Latte"
-        height="140"
-        image="https://i.pinimg.com/1200x/ca/44/64/ca4464515ef2212c53eda5beae2f5ed8.jpg"
-      />
-      <CardContent>
-        <Typography gutterBottom variant="h5" component="div">
-          Iced Caramel Latte
-        </Typography>
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          Freshly brewed espresso poured over chilled milk, ice and a sweet caramel swirl.
-        </Typography>
-      </CardContent>
-      <CardActions>
-        <big><b>&#x20B9;189</b></big>
-        <Button size="small"><b>Add to Cart</b></Button>
-      </CardActions>
-    </Card>
-
-
-    {/* 3rd card */}
-    <Card sx={{ maxWidth: 345 }}>
-      <CardMedia
-        component="img"
-        alt="Oreo Shake"
-        height="140"
-        image="https://i.pinimg.com/736x/89/4a/3b/894a3b0ebe05482cc0ae5f3116c5dad9.jpg"
-      />
-      <CardContent>
-        <Typography gutterBottom variant="h5" component="div">
-          Oreo Shake 
-        </Typography>
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-           Creamy vanilla ice cream blended with crunchy Oreo cookies and topped with chocolate drizzle.
-        </Typography>
-      </CardContent>
-      <CardActions>
-        <big><b>&#x20B9;189</b></big>
-        <Button size="small"><b>Add to Cart</b></Button>
-      </CardActions>
-    </Card>
 
 
 
