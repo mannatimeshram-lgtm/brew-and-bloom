@@ -8,7 +8,7 @@ import './menuItem.css';
 import { useState } from 'react';
 import { useEffect } from 'react';
 
-export default function MenuHCoff(){ 
+export default function MenuHCoff({addToCart}){ 
  const [items , setItems ] = useState([]);
 
     useEffect( () =>{
@@ -51,7 +51,7 @@ export default function MenuHCoff(){
       </CardContent>
       <CardActions>
         <big><b>&#x20B9;{item.price}</b></big>
-        <Button size="small"><b>Add to Cart</b></Button>
+        <Button size="small" onClick={ () => addToCart(item)}><b>Add to Cart</b></Button>
       </CardActions>
    </Card>
 ))}

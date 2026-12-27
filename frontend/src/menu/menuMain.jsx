@@ -5,16 +5,16 @@ import MenuHCoff from "./menuHCoff";
 import MenuSnacks from "./menuSnacks";
 import './menuMain.css';
 
-export default function PageMenu({cart , setCart}){
+export default function PageMenu({addToCart}){
     
     return (
         <>
         <div className="menu-body">
-         <MenuHCoff cart={cart} setCart={setCart} />
-         <MenuCold cart={cart} setCart={setCart} />
-         <MenuSnacks cart={cart} setCart={setCart}/>
-         <MenuDessert carcart={cart} setCart={setCart}/>
+         <MenuHCoff addToCart={addToCart} />
+         <MenuCold addToCart={addToCart} />
+         <MenuSnacks addToCart={addToCart}/>
+         <MenuDessert  addToCart={addToCart}/>
          </div>
         </>
-    )
+    ) 
 }

@@ -8,7 +8,7 @@ import './menuItem.css';
 import { useState } from 'react';
 import { useEffect } from 'react';
 
-export default function MenuDessert(){
+export default function MenuDessert({addToCart}){
 
   const [items , setItems ] = useState([]);
 
@@ -53,7 +53,7 @@ export default function MenuDessert(){
       </CardContent>
       <CardActions>
         <big><b>&#x20B9;{item.price}</b></big>
-        <Button size="small"><b>Add to Cart</b></Button>
+        <Button onClick={ () => addToCart(item)} size="small"><b>Add to Cart</b></Button>
       </CardActions>
    </Card>
 ))}
