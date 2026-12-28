@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Login from './loginPage/login'
 import MainPage from './mainPage/mainPage'
 import PageMenu from './menu/menuMain'
@@ -14,7 +14,11 @@ import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 
 function App() {
 
-    const [cart , setCart] = useState([]);
+    const [cart , setCart] = useState(() => JSON.parse(localStorage.getItem("cart")) || []);
+
+    useEffect ( () => {
+        localStorage.setItem("cart" , JSON.stringify(cart));
+    }, [cart] );
 
     const addToCart = (item ) => {
         // find if item already in a cart 
@@ -39,7 +43,7 @@ function App() {
             <Route path="/menu" element={<PageMenu  addToCart={addToCart}  />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<ContactForm />} />
-            <Route path="/orders" element={<OrderPage />} />
+            <Route path="/orders" element={<OrderPage cart={cart} setCart={setCart}/>} />
         </Route>
 
         <Route path="/login" element={<Login />} />

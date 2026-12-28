@@ -6,11 +6,15 @@ import CardMedia from '@mui/material/CardMedia';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 ;
-
+ 
+// {cart.map((item) => (
+//   <p key ={item._id} style={{color:"white"}}> 
+//   {item.name} x {item.quanty}</p>
+// ))}
 
 export default function OrderPage({cart , setCart}){
-   const subtotal = cart.reduce( (sum , item) => sum + item.price* item.quanty , 0);
-   const handlingCharges = 50;
+   const subtotal = cart.reduce( (sum , item) => sum + item.price* item.qty , 0);
+   const handlingCharges = cart.length > 0 ? 50 :0;
    const total = subtotal + handlingCharges;
   
     return(
@@ -22,27 +26,27 @@ export default function OrderPage({cart , setCart}){
             </div>
 
             <div className="order">
-                {cart.map( (item) => {
-                        <Card key={item.id} sx={{ maxWidth: 345 }} >
+                {cart.map( (item) => (
+                        <Card key={item._id} sx={{ maxWidth: 345 }} >
 
       <CardContent>
         <Typography gutterBottom variant="h5" component="div">
           {item.name} 
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          Quantity: {item.quanty}
+          Quantity: {item.qty}
         </Typography>
       </CardContent>
       <CardActions>
-        <big><b>Price : &#x20B9;{item.price * item.quanty}</b></big>
+        <big><b>Price : &#x20B9;{item.price * item.qty}</b></big>
         <Button size="small" onClick={() =>{
           setCart(cart.filter( (product) => {
-            product.id != item.id ;
+            product._id != item._id ;
           }))
         }}><b>Remove </b></Button>
       </CardActions>
     </Card>
-                })}
+                ))}
             </div>
 
             <div className="orderSummary">
@@ -50,9 +54,9 @@ export default function OrderPage({cart , setCart}){
                 <div className="cal">
                     subtotal:&#x20B9; {subtotal}
                     <br></br>
-                    handing fee:&#x20B9;{handlingCharges}
+                    handling fee:&#x20B9; {handlingCharges}
                     <br></br>
-                    Total Amount:&#x20B9;{total}
+                    Total Amount:&#x20B9; {total}
                     <br></br>
                     <Button size="small"><b> Buy </b></Button>
                 </div>

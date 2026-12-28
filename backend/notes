@@ -49,10 +49,10 @@
 // what if items are twice => thus deletemany and insert many after that 
 // when done =>disconnect , so script can end 
 // 
+// menu and add to cart files are different so the cart list must live in their common parent ie app.jsx
 // 
 // 
-// 
-// 
+//
 // 
 // 
 // 

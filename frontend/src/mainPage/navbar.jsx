@@ -11,13 +11,13 @@ export default function Navbar(){
              alt="logo"></img>
            </div>
           
-            <a href='/home'> Home </a>
-                <a href='/Menu'> Menu</a>
-               <a href='/About'>About </a>
-                <a href='/Contact'> Contact</a>
+            <a href='/home'> <b> Home</b>  </a>
+                <a href='/Menu'> <b>Menu </b></a>
+               <a href='/About'> <b>About </b> </a>
+                <a href='/Contact'>  <b>Contact </b></a>
           
             <div className='third'>
-                <button id="orderCart">Orders</button>
+                <button id="orderCart"><a href='/orders'><b>Order</b></a></button>
                 
             </div>
         </div>
