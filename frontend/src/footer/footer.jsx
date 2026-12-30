@@ -36,9 +36,9 @@ export default function Footer(){
                 <h4>LET'S STAY CONNECTED</h4>
                 Follow us for coffee, desserts and little everyday moments.
                 <div className="icon">
-                    <div className="insta"><InstagramIcon /></div>
-                    <div className="face"><FacebookIcon /></div>
-                    <div className="mail"><EmailIcon /></div>
+                    <div className="insta"><a href='https://www.instagram.com/'><InstagramIcon /></a></div>
+                    <div className="face"><a href='https://www.facebook.com/'><FacebookIcon /></a></div>
+                    <div className="mail"><a href='https://www.gmail.com/'><EmailIcon /></a></div>
                 </div>
 
             </div>

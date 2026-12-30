@@ -32,6 +32,11 @@
     margin: 10px;
 }
 
+.footer .contactFoot .icon a{
+    text-decoration: none;
+    color: #d8c2a5;
+}
+
 .icon .insta{
     padding: 2px 0;
     margin: 0 5px;

@@ -17,6 +17,7 @@
 // handleSubmit == skeleton is similar => preventDefault(), check , fetch , read reply and react 
 
 //  useNavigate() =>to send from login to home
+//  const navigate = useNavigate(); at below of function to acces prop of navigation 
 
 // after using their route , in server.js
 // const customerLoginRoute = require("./routes/customersLogin");
@@ -51,29 +52,32 @@
 // 
 // menu and add to cart files are different so the cart list must live in their common parent ie app.jsx
 // 
+//  const [cart , setCart] = useState(() => JSON.parse(localStorage.getItem("cart")) || []);   => 
+ // 1.localstorage.getItem("cart") -> takes out what was saved under the name cart 
+//2.JSON.parse  -> it's stored as text so it turn back into list 
+// 3. || [] -> if nothing was saved start wuth an empty cart 
+// 4. () =>   -> do this reading only hte first time , not on every redraw.
 // 
-//
+//  useEffect ( () => {localStorage.setItem("cart" , JSON.stringify(cart)); } , [cart])
+// 1.JSON.stringify(cart) -> turn the list into text 
+// 2.setItem -> put it in a box
+// 3. [cart] -> run thiis whenever cart changes.
 // 
+// routes.post => to req.body to use hogi hi 
 // 
+//  Order.create({items , total});  -> fills in your order form and save it in mongoDb 
 // 
+// post method routers ke jsx me hamehsa method : post , header  and body include krni pdti hai 
 // 
+// setCart([]);   -> it matters or the bought items stay in your cart 
 // 
+// jab admin ke page pr fetch krna gaii order thus get method 
 // 
-// 
-// 
-// 
-// 
-// 
-// 
-// 
-// 
-// 
-// 
-// 
-// 
-// 
-// 
-// 
+//  const CustoItems = await Order.find().sort( { createdAt:-1});
+// 1.find() -> find all of them (empty bracket means no condition )
+// 2.sort(...)arrange them
+// 3.createdAt -> the time each order is placed 
+// 4. -1 -> descending , so the newest comes first ( 1 is oldest first )
 // 
 // 
 // 

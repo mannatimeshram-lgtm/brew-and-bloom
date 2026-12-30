@@ -29,3 +29,8 @@
 .emptyCart button:hover{
     transform: scale(1.01);
 }
+
+.emptyCart a{
+    color: antiquewhite;
+    text-decoration: none;
+}

@@ -11,6 +11,10 @@ import EmptyCart from './order page/empty'
 import RegisterPage from './loginPage/register'
 import AdminPage from './admin dashboard/admin'
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import AdminLayout from './admin dashboard/adminLayout'
+import OrdersManagement from './admin dashboard/ordersManagement'
+import MenuManage from './admin dashboard/MenuManage'
+import CustomersPage from './admin dashboard/customersPage'
 
 function App() {
 
@@ -44,12 +48,18 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<ContactForm />} />
             <Route path="/orders" element={<OrderPage cart={cart} setCart={setCart}/>} />
+            <Route path="/empty" element={<EmptyCart />} />
         </Route>
 
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<RegisterPage />} />
-        <Route path="/admin" element={<AdminPage />} />
-        <Route path="/empty" element={<EmptyCart />} />
+
+        <Route  path="/admin" element={<AdminLayout />}>
+            <Route index element={<AdminPage />} />
+            <Route path="orders" element={<OrdersManagement />} />
+            <Route path="menu" element={<MenuManage />} />
+            <Route path="customer" element={<CustomersPage />} />
+        </Route>
     </Routes>
 </BrowserRouter>
      </>

@@ -12,30 +12,33 @@
     color: #d8c2a5;
 }
 
-.special{
+.col #special{
     display: flex ;
     justify-content: center;
+    
 }
 
-.special .box{
+ #special .BOXES{
+display: flex ;
     text-align: center;
     padding: 20px;
     height: 200px;
-    width: 300px;
+    width: 280px;
     background-color: #d8c2a5;
     border-radius: 30px;
+    margin: 20px 10px;
 }
 
-.special .box img{
+ #special .BOXES img{
     border-radius: 30px;
 }
 
-.special .box div{
+ #special .BOXES div{
     padding-top: 15px;
     padding-left: 10px;
 }
 
-.special .box:hover{
+ #special .BOXES:hover{
     transform: scale(1.02);
     transition: ease();
     /* box-shadow: 5px 5px 10px #79563e; */

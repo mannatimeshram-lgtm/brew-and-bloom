@@ -1,22 +1,47 @@
 import './cart.css'
+import Avatar from '@mui/material/Avatar';
 import Card from '@mui/material/Card';
 import CardActions from '@mui/material/CardActions';
 import CardContent from '@mui/material/CardContent';
-import CardMedia from '@mui/material/CardMedia';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
-;
- 
-// {cart.map((item) => (
-//   <p key ={item._id} style={{color:"white"}}> 
-//   {item.name} x {item.quanty}</p>
-// ))}
+import { useNavigate } from 'react-router-dom';
 
 export default function OrderPage({cart , setCart}){
+   const navigate = useNavigate();
    const subtotal = cart.reduce( (sum , item) => sum + item.price* item.qty , 0);
    const handlingCharges = cart.length > 0 ? 50 :0;
    const total = subtotal + handlingCharges;
   
+
+   const handleBuy = async() => {
+    if( !window.confirm(`Place order for ₹ ${total}?`)) return;
+
+    try{
+      const response = await fetch("http://localhost:8080/api/orders" , {
+                method :"POST",
+                headers:{ "Content-Type" : "application/json"},
+                body : JSON.stringify({items : cart })
+            }
+      );
+
+      const data = await response.json();
+
+      if(response.ok){
+        alert(data.message);
+        setCart([]);     
+        navigate("/empty");
+      } else {
+        alert(data.message || "Ordering issue !");
+      }
+
+
+    } catch (err) {
+      console.log(err);
+      alert("cannot reach the server!");
+    }
+
+   }
     return(
         <>
         <div className="cartOrder">
@@ -30,8 +55,8 @@ export default function OrderPage({cart , setCart}){
                         <Card key={item._id} sx={{ maxWidth: 345 }} >
 
       <CardContent>
-        <Typography gutterBottom variant="h5" component="div">
-          {item.name} 
+        <Typography gutterBottom variant="h5" component="div"> 
+          <span>{item.name} <Avatar alt="item" src={item.image} /></span>
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
           Quantity: {item.qty}
@@ -58,7 +83,7 @@ export default function OrderPage({cart , setCart}){
                     <br></br>
                     Total Amount:&#x20B9; {total}
                     <br></br>
-                    <Button size="small"><b> Buy </b></Button>
+                    <Button onClick={handleBuy} size="small"><b> Buy </b></Button>
                 </div>
             </div>
         </div>
