@@ -1,6 +1,6 @@
 .cartOrder{
     background-color: #79563e;
-    height: 700px;
+    height: auto;
 }
 
 .cartOrder .title{
@@ -14,7 +14,9 @@
     display: flex;
     flex-wrap: wrap;
     margin: 20px 30px;
-    justify-content: space-around;
+    gap: 20px;
+    padding: 20px;
+    justify-content: center;
 }
 
 .cartOrder .order button{

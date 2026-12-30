@@ -21,12 +21,13 @@
 .manageOrd .table-order{
      display: flex;
      justify-content: space-around;
+     align-items: flex-start;
 }
 
 .table-order .customer{
      background-color: #79563e;
      color: #D8c2a5;
-     height: 300px;
+     height: auto;
      width: 300px;
      border: 2px solid rgb(7, 4, 4);
      border-radius: 20px;
@@ -45,7 +46,7 @@
 }
 
 .table-order .customer .items-amount{
-     height: 180px;
+     height: auto;
 }
 
 .table-order .customer .items-amount ol{

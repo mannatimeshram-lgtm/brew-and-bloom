@@ -66,7 +66,7 @@ export default function OrderPage({cart , setCart}){
         <big><b>Price : &#x20B9;{item.price * item.qty}</b></big>
         <Button size="small" onClick={() =>{
           setCart(cart.filter( (product) => {
-            product._id != item._id ;
+            product._id !== item._id ;
           }))
         }}><b>Remove </b></Button>
       </CardActions>
