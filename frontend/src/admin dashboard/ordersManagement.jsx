@@ -65,7 +65,9 @@ export default function OrdersManagement(){
                         fontWeight: "bold",
                         color: "white"
                     }}/>
-                     <Button color="white" onClick={ () => {markServed(order._id)}}>Mark as Served</Button>
+                    {order.status === "Pending" && ( 
+                         <Button color="white" onClick={ () => {markServed(order._id)}}>Mark as Served</Button>
+                    )}
                     <Button color="white">View</Button>
                 </div>
             </div>
