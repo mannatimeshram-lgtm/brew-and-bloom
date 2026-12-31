@@ -20,8 +20,10 @@
 
 .manageOrd .table-order{
      display: flex;
-     justify-content: space-around;
+     flex-wrap: wrap;
+     justify-content: center;
      align-items: flex-start;
+     width: 100%;
 }
 
 .table-order .customer{
@@ -59,6 +61,12 @@
      height: 50px;
      display: flex;
      background-color: #30231d;
+     padding: 10px 5px ;
      border-radius: 0 0 20px 20px;
      justify-content: space-around;
+     align-items: center;
+}
+
+.table-order .customer .status button{
+     white-space: nowrap;
 }

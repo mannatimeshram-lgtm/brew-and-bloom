@@ -9,7 +9,8 @@
     /* border: 2px solid black; */
     box-shadow: 5px 5px 10px #30231d ;
     background-color: #30231d;
-    position: sticky-top;
+   top: 0;
+    position: sticky;
 }
 
 

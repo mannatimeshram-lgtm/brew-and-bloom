@@ -3,6 +3,7 @@ const router = express.Router();
 const mongoose = require("mongoose");
 const Order =  require("../models/orderBAck");
 
+// customer order krte wkt
 router.post("/", async (req , res) =>{
     try{
         const {items} = req.body;
@@ -25,6 +26,7 @@ router.post("/", async (req , res) =>{
     }
 })
 
+//admin ko order show honge 
 router.get("/", async (req , res) =>{
     try{
         const CustoItems = await Order.find().sort( { createdAt:-1});
@@ -33,6 +35,20 @@ router.get("/", async (req , res) =>{
     } catch (err) {
         console.log(err);
         res.status(500).json({message:"Error to load customers orders.!"});
+    }
+})
+
+// to show serving status of id by admin
+router.patch("/:id" , async( req , res )=> {
+    try{
+        const {id} = req.params;
+        const data = await Order.findByIdAndUpdate(id , {status :"Served"})
+
+        res.status(200).json({  message :`${id} Served!`});
+
+    } catch (err){
+        console.log(err);
+        res.status.json(500)({ message: "Patching issue!"});
     }
 })
 

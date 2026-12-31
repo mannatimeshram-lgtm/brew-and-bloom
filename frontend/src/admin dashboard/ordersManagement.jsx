@@ -22,6 +22,20 @@ export default function OrdersManagement(){
         manageOrd();
     }, []);
 
+    const markServed = async (id) =>{
+        try {
+            const response = await fetch(`http://localhost:8080/api/orders/${id}` , {
+                method:"PATCH",
+            });
+            if( response.ok){
+                setOrderManage ( orderManage.map( (order) => order._id === id ? {...order , status: "Served"} : order));        
+            };
+        } catch (err) {
+            console.log(err);
+            alert("Not marked as Served!");
+        }
+    }
+
     return(<>
     <div className="manageOrd">
         <div className="ord-bar">
@@ -46,7 +60,12 @@ export default function OrdersManagement(){
                     <h2>Total: &#x20B9; {order.total}</h2>
                 </div>
                 <div className="status">
-                    <Chip label={order.status} color={order.status == "Pending" ? "warning" : "success"}/>
+                    <Chip label={order.status} sx={{
+                        backgroundColor: order.status == "Pending" ? "#ed6c02" : "#2e7d32",
+                        fontWeight: "bold",
+                        color: "white"
+                    }}/>
+                     <Button color="white" onClick={ () => {markServed(order._id)}}>Mark as Served</Button>
                     <Button color="white">View</Button>
                 </div>
             </div>
